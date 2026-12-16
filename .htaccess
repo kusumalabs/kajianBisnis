@@ -1,0 +1,4 @@
+# Semua akses dialihkan ke public/, jadi .env, app/, dan vendor/ tidak bisa dibuka dari browser.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]
