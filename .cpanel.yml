@@ -2,6 +2,5 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/kusb8211/public_html/kajianbisnis.kusumalabs.com/
-    # .htaccess di server tidak ditimpa: di sana cPanel menyimpan pilihan versi PHP.
     - /bin/cp -R app database composer.json composer.lock spark $DEPLOYPATH
-    - /usr/bin/rsync -a --exclude=.htaccess public/ ${DEPLOYPATH}public/
+    - /bin/cp -R public/* ${DEPLOYPATH}public/
