@@ -59,8 +59,8 @@
           <label class="lbl" for="q" id="q-l"></label>
           <div class="search-w"><span id="q-ic"></span><input id="q" class="inp" type="search" autocomplete="off"></div>
         </div>
-        <button type="button" class="btn ghost" id="reset" hidden>Reset filter</button>
       </div>
+      <div class="chips" id="chips" hidden></div>
       <div class="tw" id="tw" tabindex="0" role="region" aria-label="Tabel data"><table id="tbl"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
       <div class="foot">
         <span id="info" aria-live="polite"></span>

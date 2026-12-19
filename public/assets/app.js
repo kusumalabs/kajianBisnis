@@ -141,6 +141,9 @@ function makeCombo(id, label, onChange){
   var c = { opts: [], value: '', shown: [], act: 0 };
 
   function lbl(){ for (var i = 0; i < c.opts.length; i++) if (c.opts[i].v === c.value) return c.opts[i].l; return c.opts.length ? c.opts[0].l : ''; }
+  // Filter yang sedang dipakai diberi tanda supaya terlihat beda dari "Semua"
+  // nilai terpilih tampil sebagai chip di bawah, di tombol cukup terbaca pembaca layar
+  function show(){ valEl.innerHTML = esc(label) + (c.value !== '' ? '<span class="vh">: ' + esc(lbl()) + '</span>' : ''); btn.classList.toggle('on', c.value !== ''); }
   function paint(){
     var q = search.value.trim().toLowerCase();
     c.shown = c.opts.filter(function(o){ return !q || o.l.toLowerCase().indexOf(q) > -1; });
@@ -152,7 +155,7 @@ function makeCombo(id, label, onChange){
   }
   function open(){ panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); search.value = ''; c.act = 0; paint(); search.focus(); }
   function close(){ panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-  function pick(o){ if (!o) return; c.value = o.v; valEl.textContent = lbl(); close(); btn.focus(); onChange(o.v); }
+  function pick(o){ if (!o) return; c.value = o.v; show(); close(); btn.focus(); onChange(o.v); }
 
   btn.addEventListener('click', function(){ panel.hidden ? open() : close(); });
   search.addEventListener('input', function(){ c.act = 0; paint(); });
@@ -167,8 +170,8 @@ function makeCombo(id, label, onChange){
   document.addEventListener('click', function(e){ if (!root.contains(e.target)) close(); });
 
   return {
-    setOptions: function(o){ c.opts = o; valEl.textContent = lbl(); },
-    setValue: function(v){ c.value = v; valEl.textContent = lbl(); }
+    setOptions: function(o){ c.opts = o; show(); },
+    setValue: function(v){ c.value = v; show(); }
   };
 }
 
@@ -374,7 +377,7 @@ function cell(k, r){
 }
 function render(){
   var cs = cols(), f = F();
-  $('#reset').hidden = !(f.tahun || f.cabang || f.pelabuhan || f.q);
+  renderChips(f);
   $('#thead').innerHTML = '<tr>' + cs.map(function(c){ return '<th scope="col" class="' + (c.c || '') + '">' + c.l + '</th>'; }).join('') + '</tr>';
   if (S.data[S.ds] === null){
     $('#tbody').innerHTML = '<tr><td colspan="' + cs.length + '" class="empty">' + esc(S.err[S.ds] || 'Memuat data...') + '</td></tr>';
@@ -424,9 +427,23 @@ $('#pager').addEventListener('click', function(e){
 $('#size').addEventListener('change', function(){ S.size = Number(this.value); S.page = 1; render(); });
 var qT;
 $('#q').addEventListener('input', function(){ var v = this.value; clearTimeout(qT); qT = setTimeout(function(){ F().q = v; S.page = 1; render(); }, 200); });
-$('#reset').addEventListener('click', function(){
-  S.fs[S.ds] = blankFilter(); S.page = 1; $('#q').value = '';
-  refreshOptions(); render();
+/* chip filter aktif: klik x untuk menghapus satu filter, atau hapus semua */
+var CHIP = { tahun: 'Tahun', cabang: 'Cabang', pelabuhan: 'Pelabuhan' };
+function renderChips(f){
+  var ks = Object.keys(CHIP).filter(function(k){ return f[k]; });
+  $('#chips').hidden = !ks.length;
+  $('#chips').innerHTML = ks.map(function(k){
+    var t = CHIP[k] + ': ' + f[k];
+    return '<button type="button" class="chip" data-k="' + k + '" aria-label="Hapus filter ' + esc(t) + '">' + esc(t) + icon('x', 14) + '</button>';
+  }).join('') + (ks.length > 1 ? '<button type="button" class="chip-all" data-k="*">Hapus semua</button>' : '');
+}
+$('#chips').addEventListener('click', function(e){
+  var b = e.target.closest('[data-k]'); if (!b) return;
+  var k = b.getAttribute('data-k');
+  if (k === '*') S.fs[S.ds] = blankFilter(); else F()[k] = '';
+  if (k === '*') $('#q').value = '';
+  S.page = 1; refreshOptions(); render();
+  var n = $('#chips').querySelector('.chip'); (n || $('#q')).focus();
 });
 
 /* ---------- tabel: aksi ---------- */

@@ -2,7 +2,7 @@
   color-scheme:light;
   /* brand = warna tulisan, fill = latar tombol dengan tulisan putih */
   --brand:#1E398D; --fill:#1E398D; --fill-h:#162B6B; --bar:#1E398D; --brand-20:#DCE3F4; --brand-10:#F1F4FB; --deep:#12235A;
-  --text:#18203A; --muted:#566079; --border:#CFD6E4; --border-h:#9AA7C4; --line:#E6EAF2; --bg:#F3F6FB; --surface:#FFFFFF; --hover:#F8FAFE;
+  --text:#18203A; --muted:#566079; --border:#8591AD; --border-h:#5F6C8C; --line:#E6EAF2; --bg:#F3F6FB; --surface:#FFFFFF; --hover:#F8FAFE;
   --cyan:#00AEEF;
   --danger:#C62828; --danger-bg:#FDECEC; --ok:#3F6B0A; --ok-bg:#EEF6DF; --na-bg:#ECEFF5; --na:#B4BDCF; --toast:#18203A;
   --r-sm:8px; --r-md:14px;
@@ -107,10 +107,21 @@ main{max-width:1480px;margin:0 auto;padding:16px;display:flex;flex-direction:col
 .leg i{width:10px;height:10px;border-radius:3px}
 .leg b{margin-left:auto;font-variant-numeric:tabular-nums}
 
-/* filter & form */
-.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:16px}
-.filters .field{flex:1 1 170px}
-.filters .cari{flex:2 1 260px}
+/* form */
+/* filter: toolbar ramping di kepala tabel, dropdown berbentuk tombol bulat */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px}
+.filters .field{flex:none}
+.filters .lbl,.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.filters .cb-btn{width:auto;min-height:40px;border-radius:999px;padding:0 12px 0 16px;font-weight:600;color:var(--text)}
+.filters .cb-val{max-width:220px}
+.filters .cb-btn.on{border-color:var(--fill);background:var(--fill);color:#fff}
+.filters .cb-panel{right:auto;min-width:240px}
+.filters .cari{flex:1 1 220px;margin-left:auto;max-width:360px}
+.filters .cari .inp{min-height:40px;border-radius:999px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px 0 12px;border:0;border-radius:999px;background:var(--brand-20);color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;max-width:100%}
+.chip:hover{background:var(--fill);color:#fff}
+.chip-all{min-height:32px;border:0;background:none;color:var(--brand);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer}
 .field{display:flex;flex-direction:column;gap:6px;position:relative;min-width:0}
 .lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .req{color:var(--danger)}
@@ -226,6 +237,7 @@ textarea.inp{padding:12px;min-height:84px;resize:vertical}
 
 /* layar kecil: tabel menjadi kartu */
 @media (max-width:767px){
+  .filters .cari{order:-1;flex-basis:100%;max-width:none;margin-left:0}
   .topbar{gap:8px;padding:0 12px}
   #akun .btn .ic{display:none}
   .hero .btn{width:100%}
