@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/kusb8211/public_html/kajianbisnis.kusumalabs.com/
+    - /bin/cp -R app public database .htaccess composer.json composer.lock spark $DEPLOYPATH
