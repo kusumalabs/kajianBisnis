@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard Kajian Bisnis</title>
+<link rel="icon" href="favicon.ico?v=<?= filemtime(FCPATH . 'favicon.ico') ?>" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon-32.png?v=<?= filemtime(FCPATH . 'assets/favicon-32.png') ?>">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>
 // Pilihan user, atau mengikuti setelan perangkat jika belum pernah memilih
 (function(){
